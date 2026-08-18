@@ -1,34 +1,10 @@
 import { useState } from 'react';
 import type { Member } from '../types';
-import { computeStatus } from '../lib/status';
 import { generateSummaryAndDraft } from '../lib/aiTemplate';
-
-function buildPrompt(member: Member): string {
-  const { status, reason } = computeStatus(member);
-  const activity = member.activityLog
-    .slice()
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .map((a) => `- ${new Date(a.date).toLocaleDateString()} | ${a.type} | ${a.note}`)
-    .join('\n') || '(no activity logged)';
-
-  return [
-    'You are drafting internal CRM notes for a personal-finance community called Friends of Finance (FoF).',
-    'Use ONLY the facts given below about this one member. Do not invent names, numbers, relationships, or personal details that are not explicitly listed. Do not mention or infer anything about billing, purchases, or commercial intent - that is handled separately by a human.',
-    '',
-    `Member name: ${member.name}`,
-    `Community spaces: ${member.communitySpaces.join(', ') || 'none listed'}`,
-    `Computed status: ${status} (${reason})`,
-    `Activity log (newest first):\n${activity}`,
-    '',
-    'Produce two short sections:',
-    '1) Summary: 1-3 factual sentences describing this member\'s engagement, based only on the data above.',
-    '2) Draft outreach message: a short, friendly draft message a community manager could send, referencing only real details above. This is a DRAFT ONLY - do not claim it has been sent.',
-  ].join('\n');
-}
+import { callAiProxy, isAiProxyConfigured } from '../lib/aiProxy';
 
 export function AiAction({ member }: { member: Member }) {
   const [useLive, setUseLive] = useState(false);
-  const [apiKey, setApiKey] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ summary: string; draft: string } | null>(null);
@@ -41,34 +17,12 @@ export function AiAction({ member }: { member: Member }) {
   }
 
   async function runLive() {
-    if (!apiKey.trim()) {
-      setError('Paste an Anthropic API key first, or turn off "Use live Claude API".');
-      return;
-    }
     setLoading(true);
     setError(null);
     setResult(null);
+    setLiveText(null);
     try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-api-key': apiKey.trim(),
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
-        },
-        body: JSON.stringify({
-          model: 'claude-sonnet-5',
-          max_tokens: 400,
-          messages: [{ role: 'user', content: buildPrompt(member) }],
-        }),
-      });
-      if (!res.ok) {
-        const t = await res.text();
-        throw new Error(`API error ${res.status}: ${t.slice(0, 300)}`);
-      }
-      const data = await res.json();
-      const text = data?.content?.map((c: { text?: string }) => c.text ?? '').join('\n') ?? '(empty response)';
+      const text = await callAiProxy(member);
       setLiveText(text);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Live API call failed.');
@@ -85,9 +39,7 @@ export function AiAction({ member }: { member: Member }) {
         </h3>
         <span
           className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-            useLive
-              ? 'bg-emerald-100 text-emerald-700'
-              : 'bg-neutral-200 text-neutral-600'
+            useLive ? 'bg-emerald-100 text-emerald-700' : 'bg-neutral-200 text-neutral-600'
           }`}
         >
           {useLive ? 'Working — calls the Claude API' : 'Simulated AI — rule-based template, not a live model call'}
@@ -105,23 +57,18 @@ export function AiAction({ member }: { member: Member }) {
             setError(null);
           }}
         />
-        Use live Claude API (bring your own key) — off by default
+        Use live Claude API — off by default
       </label>
 
       {useLive && (
-        <div className="mt-2 space-y-1">
-          <input
-            type="password"
-            placeholder="sk-ant-... (kept only in this browser tab's memory, never persisted or sent anywhere but api.anthropic.com)"
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-            className="w-full rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-xs"
-          />
-          <p className="text-[11px] text-neutral-400">
-            Your key is used only for a direct browser call to api.anthropic.com and is never saved or sent to any
-            other server.
-          </p>
-        </div>
+        <p className="mt-1.5 text-[11px] text-neutral-400">
+          Calls a rate-limited backend (a Cloudflare Worker) that holds the API key server-side — you don't need
+          your own key. It only ever receives this member's name, spaces, status, and activity log; see Help for
+          the rate limits and safeguards in place.
+          {!isAiProxyConfigured() && (
+            <span className="block text-amber-600">The backend isn't deployed yet — see worker/README.md.</span>
+          )}
+        </p>
       )}
 
       <button
@@ -144,9 +91,7 @@ export function AiAction({ member }: { member: Member }) {
             <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
               Draft outreach message (not sent — copy manually)
             </div>
-            <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-neutral-800">
-              {result.draft}
-            </p>
+            <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-neutral-800">{result.draft}</p>
           </div>
         </div>
       )}
@@ -156,9 +101,7 @@ export function AiAction({ member }: { member: Member }) {
           <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
             Claude API response (draft only — not sent)
           </div>
-          <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-sm text-neutral-800">
-            {liveText}
-          </p>
+          <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-sm text-neutral-800">{liveText}</p>
         </div>
       )}
     </div>
