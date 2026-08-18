@@ -62,9 +62,9 @@ export function computeStatus(member: Member, now: Date = new Date()): StatusRes
 export const STATUS_ORDER = ['Newly joined', 'Highly active', 'Active', 'At risk', 'Dormant'] as const;
 
 export const STATUS_COLORS: Record<string, { bg: string; text: string; dot: string }> = {
-  'Newly joined': { bg: 'bg-sky-50 dark:bg-sky-950/40', text: 'text-sky-700 dark:text-sky-300', dot: 'bg-sky-500' },
-  'Highly active': { bg: 'bg-emerald-50 dark:bg-emerald-950/40', text: 'text-emerald-700 dark:text-emerald-300', dot: 'bg-emerald-500' },
-  Active: { bg: 'bg-teal-50 dark:bg-teal-950/40', text: 'text-teal-700 dark:text-teal-300', dot: 'bg-teal-500' },
-  'At risk': { bg: 'bg-amber-50 dark:bg-amber-950/40', text: 'text-amber-700 dark:text-amber-300', dot: 'bg-amber-500' },
-  Dormant: { bg: 'bg-neutral-100 dark:bg-neutral-800/60', text: 'text-neutral-600 dark:text-neutral-400', dot: 'bg-neutral-400' },
+  'Newly joined': { bg: 'bg-sky-50', text: 'text-sky-700', dot: 'bg-sky-500' },
+  'Highly active': { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500' },
+  Active: { bg: 'bg-teal-50', text: 'text-teal-700', dot: 'bg-teal-500' },
+  'At risk': { bg: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500' },
+  Dormant: { bg: 'bg-neutral-100', text: 'text-neutral-600', dot: 'bg-neutral-400' },
 };

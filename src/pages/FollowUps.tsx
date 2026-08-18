@@ -12,7 +12,7 @@ export function FollowUps({ navigate }: { navigate: (page: string, id?: string) 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">Follow-ups</h1>
+        <h1 className="text-xl font-semibold text-neutral-900">Follow-ups</h1>
         <p className="mt-0.5 text-sm text-neutral-500">
           Next action due today or overdue. {due.length} total, {overdueCount} overdue. Click a column header to sort
           (default: soonest due date first).

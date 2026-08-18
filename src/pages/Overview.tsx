@@ -28,7 +28,7 @@ export function Overview({ navigate }: { navigate: (page: string, id?: string) =
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">Community Overview</h1>
+        <h1 className="text-xl font-semibold text-neutral-900">Community Overview</h1>
         <p className="mt-0.5 text-sm text-neutral-500">Friends of Finance — snapshot as of {new Date().toLocaleDateString()}</p>
       </div>
 
@@ -51,21 +51,21 @@ export function Overview({ navigate }: { navigate: (page: string, id?: string) =
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
-          <h2 className="mb-3 text-sm font-semibold text-neutral-800 dark:text-neutral-200">Status distribution</h2>
+        <div className="rounded-xl border border-neutral-200 bg-white p-4">
+          <h2 className="mb-3 text-sm font-semibold text-neutral-800">Status distribution</h2>
           <StatusBarChart counts={counts} />
         </div>
 
-        <div className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
-          <h2 className="mb-3 text-sm font-semibold text-neutral-800 dark:text-neutral-200">Recent activity feed</h2>
+        <div className="rounded-xl border border-neutral-200 bg-white p-4">
+          <h2 className="mb-3 text-sm font-semibold text-neutral-800">Recent activity feed</h2>
           <ul className="max-h-80 space-y-2 overflow-y-auto text-sm">
             {recentActivity.map(({ member, activity }) => (
               <li
                 key={activity.id}
                 onClick={() => navigate('member', member.id)}
-                className="cursor-pointer rounded-md p-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800"
+                className="cursor-pointer rounded-md p-1.5 hover:bg-neutral-50"
               >
-                <span className="font-medium text-neutral-800 dark:text-neutral-200">{member.name}</span>{' '}
+                <span className="font-medium text-neutral-800">{member.name}</span>{' '}
                 <span className="text-neutral-500">— {activity.type}</span>
                 <div className="text-xs text-neutral-400">
                   {new Date(activity.date).toLocaleDateString()} · {activity.note}
@@ -76,9 +76,9 @@ export function Overview({ navigate }: { navigate: (page: string, id?: string) =
         </div>
       </div>
 
-      <div className="rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="rounded-xl border border-neutral-200 bg-white p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">Members needing attention today</h2>
+          <h2 className="text-sm font-semibold text-neutral-800">Members needing attention today</h2>
           <button onClick={() => navigate('followups')} className="text-xs font-medium text-indigo-600 hover:underline">
             View all follow-ups →
           </button>
@@ -88,8 +88,8 @@ export function Overview({ navigate }: { navigate: (page: string, id?: string) =
             .filter((m) => isDueOrOverdue(m))
             .slice(0, 6)
             .map((m) => (
-              <li key={m.id} onClick={() => navigate('member', m.id)} className="flex cursor-pointer items-center justify-between rounded-md p-1.5 hover:bg-neutral-50 dark:hover:bg-neutral-800">
-                <span className="text-neutral-700 dark:text-neutral-300">
+              <li key={m.id} onClick={() => navigate('member', m.id)} className="flex cursor-pointer items-center justify-between rounded-md p-1.5 hover:bg-neutral-50">
+                <span className="text-neutral-700">
                   {m.name} <StatusBadge status={computeStatus(m).status} />
                 </span>
                 <span className="text-xs text-neutral-500">{m.nextAction}</span>

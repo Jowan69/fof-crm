@@ -78,23 +78,23 @@ export function AiAction({ member }: { member: Member }) {
   }
 
   return (
-    <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 dark:border-indigo-900 dark:bg-indigo-950/20">
+    <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+        <h3 className="text-sm font-semibold text-neutral-900">
           AI action: Summarize activity &amp; draft an activation message
         </h3>
         <span
           className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
             useLive
-              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-              : 'bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300'
+              ? 'bg-emerald-100 text-emerald-700'
+              : 'bg-neutral-200 text-neutral-600'
           }`}
         >
           {useLive ? 'Working — calls the Claude API' : 'Simulated AI — rule-based template, not a live model call'}
         </span>
       </div>
 
-      <label className="mt-3 flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400">
+      <label className="mt-3 flex items-center gap-2 text-xs text-neutral-600">
         <input
           type="checkbox"
           checked={useLive}
@@ -115,7 +115,7 @@ export function AiAction({ member }: { member: Member }) {
             placeholder="sk-ant-... (kept only in this browser tab's memory, never persisted or sent anywhere but api.anthropic.com)"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
-            className="w-full rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-xs dark:border-neutral-700 dark:bg-neutral-900"
+            className="w-full rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-xs"
           />
           <p className="text-[11px] text-neutral-400">
             Your key is used only for a direct browser call to api.anthropic.com and is never saved or sent to any
@@ -132,19 +132,19 @@ export function AiAction({ member }: { member: Member }) {
         {loading ? 'Calling Claude API…' : 'Generate'}
       </button>
 
-      {error && <p className="mt-2 text-xs text-rose-600 dark:text-rose-400">{error}</p>}
+      {error && <p className="mt-2 text-xs text-rose-600">{error}</p>}
 
       {result && (
         <div className="mt-3 space-y-3 text-sm">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Summary</div>
-            <p className="mt-1 text-neutral-800 dark:text-neutral-200">{result.summary}</p>
+            <p className="mt-1 text-neutral-800">{result.summary}</p>
           </div>
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
               Draft outreach message (not sent — copy manually)
             </div>
-            <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+            <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-neutral-800">
               {result.draft}
             </p>
           </div>
@@ -156,7 +156,7 @@ export function AiAction({ member }: { member: Member }) {
           <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
             Claude API response (draft only — not sent)
           </div>
-          <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-sm text-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+          <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-sm text-neutral-800">
             {liveText}
           </p>
         </div>

@@ -18,14 +18,14 @@ export function StatusBarChart({ counts }: { counts: Record<string, number> }) {
         const c = STATUS_COLORS[status];
         return (
           <div key={status} className="flex items-center gap-3 text-sm">
-            <div className="w-32 shrink-0 text-neutral-600 dark:text-neutral-400">{status}</div>
-            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
+            <div className="w-32 shrink-0 text-neutral-600">{status}</div>
+            <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-neutral-100">
               <div
                 className={`h-full rounded-full ${DOT_TO_BAR[c.dot] ?? 'bg-indigo-500'}`}
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <div className="w-10 shrink-0 text-right font-medium text-neutral-800 dark:text-neutral-200">{n}</div>
+            <div className="w-10 shrink-0 text-right font-medium text-neutral-800">{n}</div>
           </div>
         );
       })}

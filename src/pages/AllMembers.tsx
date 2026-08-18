@@ -41,7 +41,7 @@ export function AllMembers({ navigate }: { navigate: (page: string, id?: string)
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">All Members</h1>
+          <h1 className="text-xl font-semibold text-neutral-900">All Members</h1>
           <p className="mt-0.5 text-sm text-neutral-500">Search and filter by name, space, owner, status, or note text.</p>
         </div>
         <button
@@ -57,12 +57,12 @@ export function AllMembers({ navigate }: { navigate: (page: string, id?: string)
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search name, note, next action…"
-          className="rounded-md border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+          className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
         />
         <select
           value={space}
           onChange={(e) => setSpace(e.target.value)}
-          className="rounded-md border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+          className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
         >
           <option value="">All community spaces</option>
           {COMMUNITY_SPACES.map((s) => (
@@ -74,7 +74,7 @@ export function AllMembers({ navigate }: { navigate: (page: string, id?: string)
         <select
           value={owner}
           onChange={(e) => setOwner(e.target.value)}
-          className="rounded-md border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+          className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
         >
           <option value="">All owners</option>
           {COMMUNITY_MANAGERS.map((o) => (
@@ -86,7 +86,7 @@ export function AllMembers({ navigate }: { navigate: (page: string, id?: string)
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="rounded-md border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+          className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
         >
           <option value="">All statuses</option>
           {STATUS_ORDER.map((s) => (

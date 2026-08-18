@@ -5,9 +5,7 @@ import { Overview } from './pages/Overview';
 import { AllMembers } from './pages/AllMembers';
 import { MemberDetail } from './pages/MemberDetail';
 import { FollowUps } from './pages/FollowUps';
-import { NewMembers } from './pages/NewMembers';
-import { HighlyActive } from './pages/HighlyActive';
-import { AtRiskDormant } from './pages/AtRiskDormant';
+import { AiAssistant } from './pages/AiAssistant';
 import { Help } from './pages/Help';
 
 function Content() {
@@ -27,14 +25,8 @@ function Content() {
     case 'followups':
       page = <FollowUps navigate={navigate} />;
       break;
-    case 'new':
-      page = <NewMembers navigate={navigate} />;
-      break;
-    case 'highly-active':
-      page = <HighlyActive navigate={navigate} />;
-      break;
-    case 'at-risk':
-      page = <AtRiskDormant navigate={navigate} />;
+    case 'ai':
+      page = <AiAssistant navigate={navigate} />;
       break;
     case 'help':
       page = <Help />;
@@ -44,7 +36,7 @@ function Content() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
       <Nav route={route} navigate={navigate} />
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">{page}</main>
       <footer className="mx-auto max-w-7xl px-4 py-6 text-center text-xs text-neutral-400 sm:px-6">

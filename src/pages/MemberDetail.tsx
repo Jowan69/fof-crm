@@ -59,10 +59,10 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
         ← Back to all members
       </button>
 
-      <div className="rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="rounded-xl border border-neutral-200 bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">{member.name}</h1>
+            <h1 className="text-xl font-semibold text-neutral-900">{member.name}</h1>
             <p className="text-sm text-neutral-500">
               Joined {new Date(member.joinDate).toLocaleDateString()} ({daysAgo(member.joinDate)} days ago)
             </p>
@@ -70,12 +70,12 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
           <StatusBadge status={status} />
         </div>
         <p className="mt-2 text-sm text-neutral-500">
-          <span className="font-medium text-neutral-700 dark:text-neutral-300">Why:</span> {reason}
+          <span className="font-medium text-neutral-700">Why:</span> {reason}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
           {member.communitySpaces.map((s) => (
-            <span key={s} className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+            <span key={s} className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs text-neutral-600">
               {s}
             </span>
           ))}
@@ -88,7 +88,7 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
             <select
               value={member.owner}
               onChange={(e) => updateOwner(member.id, e.target.value)}
-              className="w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+              className="w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm"
             >
               {COMMUNITY_MANAGERS.map((o) => (
                 <option key={o} value={o}>
@@ -105,25 +105,25 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
                 <input
                   value={actionDraft}
                   onChange={(e) => setActionDraft(e.target.value)}
-                  className="w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+                  className="w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm"
                 />
                 <div className="flex gap-1.5">
                   <input
                     type="date"
                     value={dueDraft}
                     onChange={(e) => setDueDraft(e.target.value)}
-                    className="flex-1 rounded-md border border-neutral-300 px-2 py-1.5 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+                    className="flex-1 rounded-md border border-neutral-300 px-2 py-1.5 text-sm"
                   />
                   <button onClick={saveAction} className="rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-700">
                     Save
                   </button>
-                  <button onClick={() => setEditingAction(false)} className="rounded-md px-2.5 py-1 text-xs text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                  <button onClick={() => setEditingAction(false)} className="rounded-md px-2.5 py-1 text-xs text-neutral-500 hover:bg-neutral-100">
                     Cancel
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-between rounded-md border border-neutral-200 px-2 py-1.5 text-sm dark:border-neutral-800">
+              <div className="flex items-center justify-between rounded-md border border-neutral-200 px-2 py-1.5 text-sm">
                 <span>
                   {member.nextAction || <span className="text-neutral-400">No next action set</span>}
                   {member.nextActionDueDate && (
@@ -142,16 +142,16 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
       </div>
 
       {/* Commercial signal - separate, human-only */}
-      <div className="rounded-xl border-2 border-fuchsia-200 bg-fuchsia-50/40 p-5 dark:border-fuchsia-900 dark:bg-fuchsia-950/10">
+      <div className="rounded-xl border-2 border-fuchsia-200 bg-fuchsia-50/40 p-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-fuchsia-800 dark:text-fuchsia-300">Commercial signal — requires human review</h2>
+          <h2 className="text-sm font-semibold text-fuchsia-800">Commercial signal — requires human review</h2>
           {!csEditing && (
-            <button onClick={startEditCs} className="text-xs font-medium text-fuchsia-700 hover:underline dark:text-fuchsia-300">
+            <button onClick={startEditCs} className="text-xs font-medium text-fuchsia-700 hover:underline">
               Edit
             </button>
           )}
         </div>
-        <p className="mt-1 text-xs text-fuchsia-700/80 dark:text-fuchsia-300/70">
+        <p className="mt-1 text-xs text-fuchsia-700/80">
           Set and edited only by a human. Never touched by the AI action or by the automatic activity-status rules above.
         </p>
 
@@ -166,13 +166,13 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
               onChange={(e) => setCsNote(e.target.value)}
               rows={2}
               placeholder="e.g. Mentioned interest in premium coaching in a DM"
-              className="w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+              className="w-full rounded-md border border-neutral-300 px-2 py-1.5 text-sm"
             />
             <div className="flex gap-1.5">
               <button onClick={saveCs} className="rounded-md bg-fuchsia-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-fuchsia-800">
                 Save
               </button>
-              <button onClick={() => setCsEditing(false)} className="rounded-md px-2.5 py-1 text-xs text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+              <button onClick={() => setCsEditing(false)} className="rounded-md px-2.5 py-1 text-xs text-neutral-500 hover:bg-neutral-100">
                 Cancel
               </button>
             </div>
@@ -180,14 +180,14 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
         ) : (
           <div className="mt-3 text-sm">
             {member.commercialSignal.flagged ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-fuchsia-100 px-2.5 py-1 text-xs font-medium text-fuchsia-700 dark:bg-fuchsia-950/50 dark:text-fuchsia-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-fuchsia-100 px-2.5 py-1 text-xs font-medium text-fuchsia-700">
                 Flagged
               </span>
             ) : (
               <span className="text-xs text-neutral-400">Not flagged</span>
             )}
             {member.commercialSignal.note && (
-              <p className="mt-1.5 text-neutral-700 dark:text-neutral-300">{member.commercialSignal.note}</p>
+              <p className="mt-1.5 text-neutral-700">{member.commercialSignal.note}</p>
             )}
           </div>
         )}
@@ -195,9 +195,9 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
 
       <AiAction member={member} />
 
-      <div className="rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="rounded-xl border border-neutral-200 bg-white p-5">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+          <h2 className="text-sm font-semibold text-neutral-800">
             Activity timeline ({sortedActivity.length}, newest first)
           </h2>
           <button
@@ -210,17 +210,17 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
         {sortedActivity.length === 0 ? (
           <p className="text-sm text-neutral-400">No activity logged yet.</p>
         ) : (
-          <ol className="space-y-3 border-l border-neutral-200 pl-4 dark:border-neutral-800">
+          <ol className="space-y-3 border-l border-neutral-200 pl-4">
             {sortedActivity.map((a) => (
               <li key={a.id} className="relative text-sm">
                 <span className="absolute -left-[21px] top-1 h-2 w-2 rounded-full bg-indigo-500" />
                 <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-medium text-neutral-800 dark:text-neutral-200">{a.type}</span>
+                  <span className="font-medium text-neutral-800">{a.type}</span>
                   <span className="text-xs text-neutral-400">
                     {new Date(a.date).toLocaleDateString()} · {daysAgo(a.date)} days ago
                   </span>
                 </div>
-                <p className="text-neutral-600 dark:text-neutral-400">{a.note}</p>
+                <p className="text-neutral-600">{a.note}</p>
               </li>
             ))}
           </ol>

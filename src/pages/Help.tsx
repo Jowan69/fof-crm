@@ -1,8 +1,8 @@
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
-      <h2 className="mb-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">{title}</h2>
-      <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{children}</div>
+    <section className="rounded-xl border border-neutral-200 bg-white p-5">
+      <h2 className="mb-2 text-base font-semibold text-neutral-900">{title}</h2>
+      <div className="space-y-2 text-sm leading-relaxed text-neutral-700">{children}</div>
     </section>
   );
 }
@@ -11,7 +11,7 @@ export function Help() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">Help &amp; About</h1>
+        <h1 className="text-xl font-semibold text-neutral-900">Help &amp; About</h1>
         <p className="mt-0.5 text-sm text-neutral-500">Context, rules, safeguards, and a 5-minute test script.</p>
       </div>
 
@@ -20,7 +20,7 @@ export function Help() {
           <strong>Friends of Finance (FoF)</strong> is a personal-finance community. This app invents a realistic
           context for it since none was supplied, and builds the CRM against that assumption:
         </p>
-        <p className="font-medium text-neutral-900 dark:text-neutral-100">Community spaces (6):</p>
+        <p className="font-medium text-neutral-900">Community spaces (6):</p>
         <ul className="list-inside list-disc space-y-0.5">
           <li><strong>Budgeting Circle</strong> — weekly discussion on budgeting methods, sinking funds, debt payoff.</li>
           <li><strong>Investing 101 Webinars</strong> — live/recorded webinars on index investing, retirement accounts.</li>
@@ -29,9 +29,9 @@ export function Help() {
           <li><strong>Career &amp; Income Growth Group</strong> — salary negotiation, career switching, side income.</li>
           <li><strong>Monthly Advisor AMA</strong> — live Q&amp;A with a financial advisor.</li>
         </ul>
-        <p className="font-medium text-neutral-900 dark:text-neutral-100">Typical member behaviors logged as activity:</p>
+        <p className="font-medium text-neutral-900">Typical member behaviors logged as activity:</p>
         <p>Attending an event/webinar, posting or replying in a forum, DMing a peer, completing a course, and mentioning a referral to a friend/coworker.</p>
-        <p className="font-medium text-neutral-900 dark:text-neutral-100">Community managers (owners, 3 fictional):</p>
+        <p className="font-medium text-neutral-900">Community managers (owners, 3 fictional):</p>
         <p>Dana Whitfield, Marcus Reyes, Priya Anand — each owns a subset of the 21 seeded members.</p>
       </Section>
 
@@ -46,6 +46,12 @@ export function Help() {
             action/commercial signal all update in-memory React state. Nothing is persisted — reloading the page
             resets everything back to the seed data. This is by design (no database, per the brief).
           </li>
+          <li>
+            <strong>Navigation is deliberately flat:</strong> five tabs — Overview, All Members, Follow-ups, AI
+            Assistant, Help. The "Newly joined / Highly active / At risk / Dormant" segments are one status filter
+            away on All Members rather than separate tabs, to keep the nav short.
+          </li>
+          <li><strong>Light theme only</strong> — no dark mode, to keep the visual surface area smaller.</li>
         </ul>
       </Section>
 
@@ -67,7 +73,12 @@ export function Help() {
       </Section>
 
       <Section title="3. The AI action — what's simulated vs. working">
-        <p>On the Member Detail page: <strong>"Summarize activity &amp; draft an activation message."</strong></p>
+        <p>
+          <strong>"Summarize activity &amp; draft an activation message."</strong> Find it two ways: the{' '}
+          <strong>AI Assistant</strong> tab (pick any member from a dropdown and run it directly — the fastest way
+          to find it), or scroll down on any individual member's <strong>Member Detail</strong> page, where it sits
+          right below the commercial-signal section.
+        </p>
         <ul className="list-inside list-disc space-y-1">
           <li>
             <strong>Default (on by default): "Simulated AI — rule-based template, not a live model call."</strong> A
@@ -98,10 +109,10 @@ export function Help() {
       <Section title="5. Test script (under 5 minutes)">
         <ol className="list-inside list-decimal space-y-1.5">
           <li>Open <strong>Overview</strong>. Note the status-count KPI tiles and the status-distribution chart (should sum to 21 members across 5 statuses, each with at least 3).</li>
-          <li>Open <strong>At Risk / Dormant</strong>, click into a Dormant member (e.g. Paul Bobby, who has no activity). Click <strong>+ Log activity</strong> and log an entry dated today. Return to their profile — status should recompute immediately to Active or Highly active, with an updated "why" line.</li>
+          <li>Open <strong>All Members</strong>, filter Status to "Dormant", and click into a member with no activity (e.g. Paul Bobby). Click <strong>+ Log activity</strong> and log an entry dated today. Return to their profile — status should recompute immediately to Active or Highly active, with an updated "why" line.</li>
           <li>Open <strong>Follow-ups</strong>. Confirm members with a due date today or in the past are listed, sorted by due date, and try sorting by Owner.</li>
-          <li>Open any member's detail page and run the AI action (default simulated mode). Confirm the summary and draft message only reference that member's real name, spaces, and logged activity — nothing else.</li>
-          <li>On the same member, open the <strong>Commercial signal</strong> section, toggle "Flag as commercial signal" on and off, save, and confirm the member's computed <strong>status never changes</strong> as a result.</li>
+          <li>Open the <strong>AI Assistant</strong> tab, pick any member, and run the AI action (default simulated mode). Confirm the summary and draft message only reference that member's real name, spaces, and logged activity — nothing else.</li>
+          <li>Open that member's full profile (link at the top of the AI Assistant panel), open the <strong>Commercial signal</strong> section, toggle "Flag as commercial signal" on and off, save, and confirm the member's computed <strong>status never changes</strong> as a result.</li>
         </ol>
       </Section>
     </div>
