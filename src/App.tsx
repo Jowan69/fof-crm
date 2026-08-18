@@ -5,6 +5,9 @@ import { Overview } from './pages/Overview';
 import { AllMembers } from './pages/AllMembers';
 import { MemberDetail } from './pages/MemberDetail';
 import { FollowUps } from './pages/FollowUps';
+import { NewMembers } from './pages/NewMembers';
+import { HighlyActive } from './pages/HighlyActive';
+import { AtRiskDormant } from './pages/AtRiskDormant';
 import { AiAssistant } from './pages/AiAssistant';
 import { Help } from './pages/Help';
 
@@ -24,6 +27,15 @@ function Content() {
       break;
     case 'followups':
       page = <FollowUps navigate={navigate} />;
+      break;
+    case 'new':
+      page = <NewMembers navigate={navigate} />;
+      break;
+    case 'highly-active':
+      page = <HighlyActive navigate={navigate} />;
+      break;
+    case 'at-risk':
+      page = <AtRiskDormant navigate={navigate} />;
       break;
     case 'ai':
       page = <AiAssistant navigate={navigate} />;

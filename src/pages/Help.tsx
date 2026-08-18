@@ -47,9 +47,9 @@ export function Help() {
             resets everything back to the seed data. This is by design (no database, per the brief).
           </li>
           <li>
-            <strong>Navigation is deliberately flat:</strong> five tabs — Overview, All Members, Follow-ups, AI
-            Assistant, Help. The "Newly joined / Highly active / At risk / Dormant" segments are one status filter
-            away on All Members rather than separate tabs, to keep the nav short.
+            <strong>Editing a member</strong> covers two distinct things: the "Edit member" button on Member Detail
+            changes identity fields (name, community spaces); the inline editors further down change owner and
+            next-action/due-date. Both call the same in-memory update, they're just split for clarity.
           </li>
           <li><strong>Light theme only</strong> — no dark mode, to keep the visual surface area smaller.</li>
         </ul>
@@ -109,7 +109,8 @@ export function Help() {
       <Section title="5. Test script (under 5 minutes)">
         <ol className="list-inside list-decimal space-y-1.5">
           <li>Open <strong>Overview</strong>. Note the status-count KPI tiles and the status-distribution chart (should sum to 21 members across 5 statuses, each with at least 3).</li>
-          <li>Open <strong>All Members</strong>, filter Status to "Dormant", and click into a member with no activity (e.g. Paul Bobby). Click <strong>+ Log activity</strong> and log an entry dated today. Return to their profile — status should recompute immediately to Active or Highly active, with an updated "why" line.</li>
+          <li>Open <strong>At Risk / Dormant</strong>, click into a Dormant member with no activity (e.g. Paul Bobby). Click <strong>+ Log activity</strong> and log an entry dated today. Return to their profile — status should recompute immediately to Active or Highly active, with an updated "why" line.</li>
+          <li>Open <strong>New Members</strong> and <strong>Highly Active</strong> and confirm each only lists members matching that exact rule from section 2.</li>
           <li>Open <strong>Follow-ups</strong>. Confirm members with a due date today or in the past are listed, sorted by due date, and try sorting by Owner.</li>
           <li>Open the <strong>AI Assistant</strong> tab, pick any member, and run the AI action (default simulated mode). Confirm the summary and draft message only reference that member's real name, spaces, and logged activity — nothing else.</li>
           <li>Open that member's full profile (link at the top of the AI Assistant panel), open the <strong>Commercial signal</strong> section, toggle "Flag as commercial signal" on and off, save, and confirm the member's computed <strong>status never changes</strong> as a result.</li>

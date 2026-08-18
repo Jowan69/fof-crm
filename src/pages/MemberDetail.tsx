@@ -5,11 +5,13 @@ import { COMMUNITY_MANAGERS } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 import { AiAction } from '../components/AiAction';
 import { LogActivityModal } from '../components/LogActivityModal';
+import { EditMemberModal } from '../components/EditMemberModal';
 
 export function MemberDetail({ id, navigate }: { id: string; navigate: (page: string, id?: string) => void }) {
   const { getMember, updateOwner, updateNextAction, updateCommercialSignal } = useStore();
   const member = getMember(id);
   const [showLog, setShowLog] = useState(false);
+  const [showEdit, setShowEdit] = useState(false);
 
   const [editingAction, setEditingAction] = useState(false);
   const [actionDraft, setActionDraft] = useState('');
@@ -67,7 +69,15 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
               Joined {new Date(member.joinDate).toLocaleDateString()} ({daysAgo(member.joinDate)} days ago)
             </p>
           </div>
-          <StatusBadge status={status} />
+          <div className="flex items-center gap-2">
+            <StatusBadge status={status} />
+            <button
+              onClick={() => setShowEdit(true)}
+              className="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-600 hover:bg-neutral-50"
+            >
+              Edit member
+            </button>
+          </div>
         </div>
         <p className="mt-2 text-sm text-neutral-500">
           <span className="font-medium text-neutral-700">Why:</span> {reason}
@@ -228,6 +238,7 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
       </div>
 
       {showLog && <LogActivityModal memberId={member.id} onClose={() => setShowLog(false)} />}
+      {showEdit && <EditMemberModal member={member} onClose={() => setShowEdit(false)} />}
     </div>
   );
 }

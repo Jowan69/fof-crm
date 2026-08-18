@@ -4,6 +4,9 @@ const TABS: { page: string; label: string }[] = [
   { page: 'overview', label: 'Overview' },
   { page: 'members', label: 'All Members' },
   { page: 'followups', label: 'Follow-ups' },
+  { page: 'new', label: 'New Members' },
+  { page: 'highly-active', label: 'Highly Active' },
+  { page: 'at-risk', label: 'At Risk / Dormant' },
   { page: 'ai', label: 'AI Assistant' },
   { page: 'help', label: 'Help' },
 ];
