@@ -1,10 +1,10 @@
 import type { Member } from '../types';
 import { computeStatus } from './status';
 
-// Filled in once the Cloudflare Worker in /worker is deployed - see
-// worker/README.md. Until then, live mode fails with a clear message
+// Filled in once the Netlify Function in /netlify-api is deployed - see
+// netlify-api/README.md. Until then, live mode fails with a clear message
 // instead of a cryptic network error.
-export const AI_PROXY_URL = 'REPLACE_WITH_WORKER_URL/api/ai-draft';
+export const AI_PROXY_URL = 'REPLACE_WITH_NETLIFY_URL/api/ai-draft';
 
 export function isAiProxyConfigured(): boolean {
   return !AI_PROXY_URL.startsWith('REPLACE_');
@@ -12,7 +12,7 @@ export function isAiProxyConfigured(): boolean {
 
 export async function callAiProxy(member: Member): Promise<string> {
   if (!isAiProxyConfigured()) {
-    throw new Error('The live AI backend is not deployed yet. See worker/README.md, or use Simulated mode.');
+    throw new Error('The live AI backend is not deployed yet. See netlify-api/README.md, or use Simulated mode.');
   }
 
   const { status, reason } = computeStatus(member);

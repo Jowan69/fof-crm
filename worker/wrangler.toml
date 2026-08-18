@@ -1,9 +1,0 @@
-name = "fof-crm-api"
-main = "src/index.ts"
-compatibility_date = "2025-01-01"
-
-# Created by `wrangler kv namespace create RATE_LIMIT_KV` (see README.md).
-# Replace REPLACE_WITH_KV_ID with the id that command prints out.
-kv_namespaces = [
-  { binding = "RATE_LIMIT_KV", id = "REPLACE_WITH_KV_ID" }
-]

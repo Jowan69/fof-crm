@@ -42,7 +42,7 @@ export function AiAction({ member }: { member: Member }) {
             useLive ? 'bg-emerald-100 text-emerald-700' : 'bg-neutral-200 text-neutral-600'
           }`}
         >
-          {useLive ? 'Working — calls the Claude API' : 'Simulated AI — rule-based template, not a live model call'}
+          {useLive ? 'Working — calls the Grok API' : 'Simulated AI — rule-based template, not a live model call'}
         </span>
       </div>
 
@@ -57,16 +57,16 @@ export function AiAction({ member }: { member: Member }) {
             setError(null);
           }}
         />
-        Use live Claude API — off by default
+        Use live Grok API — off by default
       </label>
 
       {useLive && (
         <p className="mt-1.5 text-[11px] text-neutral-400">
-          Calls a rate-limited backend (a Cloudflare Worker) that holds the API key server-side — you don't need
+          Calls a rate-limited backend (a Netlify Function) that holds the xAI API key server-side — you don't need
           your own key. It only ever receives this member's name, spaces, status, and activity log; see Help for
           the rate limits and safeguards in place.
           {!isAiProxyConfigured() && (
-            <span className="block text-amber-600">The backend isn't deployed yet — see worker/README.md.</span>
+            <span className="block text-amber-600">The backend isn't deployed yet — see netlify-api/README.md.</span>
           )}
         </p>
       )}
@@ -76,7 +76,7 @@ export function AiAction({ member }: { member: Member }) {
         disabled={loading}
         className="mt-3 rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
       >
-        {loading ? 'Calling Claude API…' : 'Generate'}
+        {loading ? 'Calling Grok API…' : 'Generate'}
       </button>
 
       {error && <p className="mt-2 text-xs text-rose-600">{error}</p>}
@@ -99,7 +99,7 @@ export function AiAction({ member }: { member: Member }) {
       {liveText && (
         <div className="mt-3">
           <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
-            Claude API response (draft only — not sent)
+            Grok API response (draft only — not sent)
           </div>
           <p className="mt-1 whitespace-pre-wrap rounded-md bg-white p-2 text-sm text-neutral-800">{liveText}</p>
         </div>

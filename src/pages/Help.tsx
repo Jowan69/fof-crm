@@ -42,10 +42,10 @@ export function Help() {
           <li>All 21 fictional members ship bundled in the app as a static TypeScript seed file (<code>src/data/seed.ts</code>).</li>
           <li>Deployed as a static site to <strong>GitHub Pages</strong> via a GitHub Actions workflow that runs <code>vite build</code> and publishes the <code>dist/</code> output — no server, no manual hosting step.</li>
           <li>
-            <strong>One small exception:</strong> the optional live AI mode calls a tiny <strong>Cloudflare
-            Worker</strong> (code in <code>/worker</code>) that proxies requests to Anthropic's API and holds the
-            API key server-side. Nothing about viewing or using the core CRM depends on it — the app is fully
-            usable with it never deployed, since Simulated mode is the default.
+            <strong>One small exception:</strong> the optional live AI mode calls a tiny <strong>Netlify
+            Function</strong> (code in <code>/netlify-api</code>) that proxies requests to the Grok (xAI) API and
+            holds the API key server-side. Nothing about viewing or using the core CRM depends on it — the app is
+            fully usable with it never deployed, since Simulated mode is the default.
           </li>
           <li>
             <strong>Session-only state:</strong> adding members, logging activity, and editing owner/next
@@ -93,26 +93,32 @@ export function Help() {
             same member always produces the same output.
           </li>
           <li>
-            <strong>Optional toggle: "Use live Claude API" — off by default.</strong> When switched on, the label
-            changes to <strong>"Working — calls the Claude API"</strong> and the app calls a small backend proxy
-            (a Cloudflare Worker, code in <code>/worker</code>) instead of Anthropic directly. The Worker holds the
-            site owner's Anthropic key as an encrypted server-side secret — visitors never see it and never need
-            their own key. The frontend sends only this member's name, spaces, computed status, and activity log;
-            the Worker rebuilds the exact same prompt template server-side and calls Anthropic itself.
+            <strong>Optional toggle: "Use live Grok API" — off by default.</strong> When switched on, the label
+            changes to <strong>"Working — calls the Grok API"</strong> and the app calls a small backend proxy
+            (a Netlify Function, code in <code>/netlify-api</code>) instead of xAI directly. The Function holds the
+            site owner's xAI key as an encrypted server-side environment variable — visitors never see it and
+            never need their own key. The frontend sends only this member's name, spaces, computed status, and
+            activity log; the Function rebuilds the exact same prompt template server-side and calls xAI itself.
           </li>
           <li>Why both exist: the simulated version proves the CRM works end-to-end with zero setup or cost; the live toggle shows a real model call, fully opt-in, without exposing any credential to the browser.</li>
+          <li className="text-xs text-neutral-400">
+            Note: an earlier draft of this brief called for "live Claude API (bring your own key)". This build
+            calls <strong>Grok (xAI)</strong> from a backend proxy instead, since that's the API key actually
+            available for this deployment — the mechanics (structured-data-only prompt, server-held key, rate
+            limits, draft-only output) are the same regardless of which model vendor sits behind the endpoint.
+          </li>
         </ul>
       </Section>
 
       <Section title="4. Safeguards (enforced in code)">
         <ul className="list-inside list-disc space-y-1">
           <li><strong>No auto-send.</strong> The AI action only ever produces a draft displayed on screen. There is no send/submit button wired to any messaging system — a human must copy it out manually.</li>
-          <li><strong>No invented facts.</strong> Both the template generator and the Worker's server-side prompt are built strictly from the member's stored fields (name, spaces, activity log, computed status). The prompt explicitly instructs the model not to invent names, numbers, or personal details.</li>
-          <li><strong>Commercial signal is fully separate.</strong> <code>commercialSignal</code> is a distinct field, shown in its own clearly labeled "requires human review" section on Member Detail. It is set and edited only through that section's own form — no other code path in the app (including <code>computeStatus</code> and the AI action) reads or writes it. The Worker never receives this field at all.</li>
+          <li><strong>No invented facts.</strong> Both the template generator and the Function's server-side prompt are built strictly from the member's stored fields (name, spaces, activity log, computed status). The prompt explicitly instructs the model not to invent names, numbers, or personal details.</li>
+          <li><strong>Commercial signal is fully separate.</strong> <code>commercialSignal</code> is a distinct field, shown in its own clearly labeled "requires human review" section on Member Detail. It is set and edited only through that section's own form — no other code path in the app (including <code>computeStatus</code> and the AI action) reads or writes it. The Function never receives this field at all.</li>
           <li><strong>Status rules never see commercial data.</strong> <code>computeStatus()</code> takes only <code>joinDate</code> and <code>activityLog</code> as relevant inputs — it has no access to <code>commercialSignal</code> at all, so buying-intent language can never leak into activity scoring.</li>
-          <li><strong>The API key never reaches the browser.</strong> It's stored as an encrypted Cloudflare Workers secret and used only inside the Worker's server-side call to Anthropic — it isn't in this repo, the deployed JS bundle, or any browser-visible response.</li>
-          <li><strong>Rate-limited by design.</strong> The Worker caps requests at 5/minute per visitor IP and 200/day site-wide, so no single visitor (or traffic spike) can run up an unbounded bill on the owner's Anthropic account. Both limits live in <code>worker/src/index.ts</code>.</li>
-          <li><strong>Locked to this site's origin.</strong> The Worker only accepts requests whose <code>Origin</code> header matches the deployed site (or local dev), and only accepts structured member fields — not arbitrary freeform prompts — so it can't be repurposed as an open Claude-calling endpoint.</li>
+          <li><strong>The API key never reaches the browser.</strong> It's stored as an encrypted Netlify environment variable and used only inside the Function's server-side call to xAI — it isn't in this repo, the deployed JS bundle, or any browser-visible response.</li>
+          <li><strong>Rate-limited by design.</strong> The Function caps requests at 5/minute per visitor IP and 200/day site-wide, so no single visitor (or traffic spike) can run up an unbounded bill on the owner's xAI account. Both limits live in <code>netlify-api/netlify/functions/ai-draft.mts</code>.</li>
+          <li><strong>Locked to this site's origin.</strong> The Function only accepts requests whose <code>Origin</code> header matches the deployed site (or local dev), and only accepts structured member fields — not arbitrary freeform prompts — so it can't be repurposed as an open Grok-calling endpoint.</li>
         </ul>
       </Section>
 
@@ -122,7 +128,7 @@ export function Help() {
           <li>Open <strong>At Risk / Dormant</strong>, click into a Dormant member with no activity (e.g. Paul Bobby). Click <strong>+ Log activity</strong> and log an entry dated today. Return to their profile — status should recompute immediately to Active or Highly active, with an updated "why" line.</li>
           <li>Open <strong>New Members</strong> and <strong>Highly Active</strong> and confirm each only lists members matching that exact rule from section 2.</li>
           <li>Open <strong>Follow-ups</strong>. Confirm members with a due date today or in the past are listed, sorted by due date, and try sorting by Owner.</li>
-          <li>Open the <strong>AI Assistant</strong> tab, pick any member, and run the AI action (default simulated mode). Confirm the summary and draft message only reference that member's real name, spaces, and logged activity — nothing else. Optionally check "Use live Claude API" to confirm the same holds for a real model response, with no key prompt shown to you.</li>
+          <li>Open the <strong>AI Assistant</strong> tab, pick any member, and run the AI action (default simulated mode). Confirm the summary and draft message only reference that member's real name, spaces, and logged activity — nothing else. Optionally check "Use live Grok API" to confirm the same holds for a real model response, with no key prompt shown to you.</li>
           <li>Open that member's full profile (link at the top of the AI Assistant panel), open the <strong>Commercial signal</strong> section, toggle "Flag as commercial signal" on and off, save, and confirm the member's computed <strong>status never changes</strong> as a result.</li>
         </ol>
       </Section>
