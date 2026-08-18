@@ -6,6 +6,7 @@ import { StatusBadge } from '../components/StatusBadge';
 import { AiAction } from '../components/AiAction';
 import { LogActivityModal } from '../components/LogActivityModal';
 import { EditMemberModal } from '../components/EditMemberModal';
+import { fromDateInputValue, toDateInputValue } from '../lib/dateInput';
 
 export function MemberDetail({ id, navigate }: { id: string; navigate: (page: string, id?: string) => void }) {
   const { getMember, updateOwner, updateNextAction, updateCommercialSignal } = useStore();
@@ -37,11 +38,11 @@ export function MemberDetail({ id, navigate }: { id: string; navigate: (page: st
 
   function startEditAction() {
     setActionDraft(member!.nextAction);
-    setDueDraft(member!.nextActionDueDate ? member!.nextActionDueDate.slice(0, 10) : '');
+    setDueDraft(member!.nextActionDueDate ? toDateInputValue(member!.nextActionDueDate) : '');
     setEditingAction(true);
   }
   function saveAction() {
-    updateNextAction(member!.id, actionDraft.trim(), dueDraft ? new Date(dueDraft).toISOString() : null);
+    updateNextAction(member!.id, actionDraft.trim(), dueDraft ? fromDateInputValue(dueDraft) : null);
     setEditingAction(false);
   }
 

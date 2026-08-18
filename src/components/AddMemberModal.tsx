@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal } from './Modal';
 import { COMMUNITY_MANAGERS, COMMUNITY_SPACES } from '../types';
 import { useStore } from '../state/store';
+import { fromDateInputValue } from '../lib/dateInput';
 
 export function AddMemberModal({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
   const { addMember } = useStore();
@@ -23,7 +24,7 @@ export function AddMemberModal({ onClose, onCreated }: { onClose: () => void; on
       communitySpaces: spaces,
       owner,
       nextAction: nextAction.trim(),
-      nextActionDueDate: nextActionDueDate ? new Date(nextActionDueDate).toISOString() : null,
+      nextActionDueDate: nextActionDueDate ? fromDateInputValue(nextActionDueDate) : null,
       commercialSignal: { flagged: false, note: '', updatedAt: null },
     });
     onCreated(id);

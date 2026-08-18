@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { Modal } from './Modal';
 import { ACTIVITY_TYPES, type ActivityType } from '../types';
 import { useStore } from '../state/store';
+import { fromDateInputValue, toDateInputValue } from '../lib/dateInput';
 
 export function LogActivityModal({ memberId, onClose }: { memberId: string; onClose: () => void }) {
   const { addActivity } = useStore();
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(() => toDateInputValue());
   const [type, setType] = useState<ActivityType>('forum post');
   const [note, setNote] = useState('');
 
   function submit() {
     if (!note.trim()) return;
-    addActivity(memberId, { date: new Date(date).toISOString(), type, note: note.trim() });
+    addActivity(memberId, { date: fromDateInputValue(date), type, note: note.trim() });
     onClose();
   }
 
